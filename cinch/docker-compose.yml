@@ -1,0 +1,54 @@
+version: '3.8'
+services:
+  mysql:
+  image: mysql:8
+  container_name: app-mysql-1
+  restart: always
+  environment:
+    MYSQL_ROOT_PASSWORD: root
+    MYSQL_DATABASE: cinch
+    MYSQL_USER: appuser
+    MYSQL_PASSWORD: apppass
+  ports:
+    - "3306:3306"
+  volumes:
+    - app_dbdata:/var/lib/mysql
+
+
+  catalog:
+    build: ./catalog-service
+    env_file:
+      - ./catalog-service/.env.docker
+    depends_on:
+      - mysql
+    ports:
+      - "8001:8000"
+
+  checkout:
+    build: ./checkout-service
+    env_file:
+      - ./checkout-service/.env.docker
+    depends_on:
+      - mysql
+    ports:
+      - "8002:8000"
+
+  email:
+    build: ./email-service
+    env_file:
+      - ./email-service/.env.docker
+    depends_on:
+      - mysql
+    ports:
+      - "8003:8000"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - catalog
+      - checkout
+
+volumes:
+  dbdata:
