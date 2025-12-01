@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico">
+  <title>Loading...</title>
+  <script>
+    // For S3 static hosting: redirect to index.html so Vue Router can handle the route
+    // This preserves the original path in the URL
+    const originalPath = window.location.pathname;
+    const search = window.location.search;
+    const hash = window.location.hash;
+    
+    // If we're not already at index.html, redirect there
+    // Vue Router will then handle the client-side routing
+    if (!originalPath.endsWith('index.html') && originalPath !== '/') {
+      window.location.replace('/index.html' + originalPath + search + hash);
+    } else {
+      window.location.replace('/' + search + hash);
+    }
+  </script>
+</head>
+<body>
+  <noscript>
+    <meta http-equiv="refresh" content="0;url=/">
+  </noscript>
+  <p>Loading...</p>
+</body>
+</html>
+

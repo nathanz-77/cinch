@@ -42,13 +42,6 @@ services:
     ports:
       - "8003:8000"
 
-  frontend:
-    build: ./frontend
-    ports:
-      - "8080:80"
-    depends_on:
-      - catalog
-      - checkout
 
 volumes:
   dbdata:

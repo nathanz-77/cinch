@@ -71,3 +71,45 @@ npm run test:e2e -- --debug
 ```sh
 npm run lint
 ```
+
+## S3 Deployment
+
+This Vue app uses Vue Router in history mode. The build process automatically generates route files for S3 static website hosting, so **no S3 configuration is required**.
+
+### Automatic Route Generation
+
+The build process includes a Vite plugin (`vite-plugin-s3-routes.ts`) that automatically:
+- Reads all routes from `src/router/index.ts`
+- Generates `index.html` files for each route in the `dist` folder
+- Creates the necessary directory structure (e.g., `dist/checkout/index.html`)
+
+This means when you upload the `dist` folder to S3, routes like `/checkout` will work immediately without any S3 bucket configuration.
+
+### Build and Deploy
+
+```bash
+# Build the project
+npm run build
+
+# The dist folder will contain:
+# - index.html (root)
+# - checkout/index.html (for /checkout route)
+# - All other route files automatically generated
+
+# Upload the dist folder contents to your S3 bucket
+```
+
+### Alternative: S3 Error Document Configuration
+
+If you prefer not to use the automatic route generation, you can configure S3 to redirect all 404s to `index.html`:
+
+1. **Go to your S3 bucket in AWS Console**
+2. **Enable Static Website Hosting** (if not already enabled)
+3. **Set the Error Document to `index.html`**
+
+Or using AWS CLI:
+```bash
+aws s3 website s3://your-bucket-name --index-document index.html --error-document index.html
+```
+
+**Note:** The automatic route generation approach (default) is recommended as it works without any S3 configuration changes.
